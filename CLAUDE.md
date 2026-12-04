@@ -36,7 +36,8 @@ Run from the repo root:
 | `make levels` | print all hundred levels — size, arrows, moves offered, and how long each took to weave |
 | `make board` | render levels into `/tmp/mazehippo/`: one per difficulty band, level 100 at 250%, and the frame the player sees after a wrong tap |
 | `make site-images` | redraw `website/images/` — the hero, the OG card and the six boards on the web page. Writes into the project: those files are what gets published |
-| `make site` | run `site-images`, then `rsync --delete` `website/` into hippoherd's `website/mazehippo/`. The one direction that copy ever goes |
+| `make site` | run `site-images`, then `rsync --delete` `website/` into hippoherd's `website/mazehippo/`, then hippoherd's generator, which fills the page's two `<!-- herd:… -->` slots above the footer (the changelog and the previous/next strip). The one direction that copy ever goes |
+| `make release VERSION=x.y.z` | `CHANGELOG.md`'s Unreleased lines become the version's section (`scripts/changelog.sh`, copied from hippoherd), `pubspec.yaml` takes `x.y.z+<build+1>`, and the commit is tagged `vx.y.z` and pushed. Every change adds its one line under Unreleased in its own commit |
 | `make boop` | redraw `assets/boop.wav` from `tool/boop.dart`. Writes into the project, not `/tmp` — the tool is the sound's source of record |
 | `make icon` | draw the app icon into the iOS, macOS and Android catalogues. Writes into the project — the files it makes *are* the icon |
 | `make audio` | re-render the soundtrack: synthesise the three waveforms, then level and encode them to OGG Vorbis with ffmpeg. Needs `ffmpeg` with `libvorbis`. Writes into the project |

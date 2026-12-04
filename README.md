@@ -121,6 +121,10 @@ Linux and Windows would need `flutter create --platforms=linux,windows .` run in
 `src/` first.
 `make levels` prints all hundred; `make board` draws a few into `/tmp/mazehippo/`.
 `make all` formats, analyses and tests.
+`make release VERSION=x.y.z` releases: `CHANGELOG.md`'s Unreleased lines (one
+per change, added in the commit that makes it) become the version's section,
+the pubspec takes the version, and the commit is tagged and pushed.
+hippoherd.com shows the changelog under "What's changed".
 
 Pinch to zoom between 50% and 400%, drag to pan. The tangle cannot be pushed off
 the screen. An arrow leaving makes a noise; four players take it in turns, so a
